@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Isaac Otuimom Gordons — Digital Content Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --cream: #F5EDE0;
+    --warm: #E8D5C0;
+    --gold: #C9973A;
+    --gold-light: #E8B84B;
+    --ink: #1A0608;
+    --mid: #3D1015;
+    --muted: #8B5A5A;
+    --accent: #8B1A2A;
+    --accent2: #C0392B;
+    --burgundy: #6B0F1A;
+    --burgundy-light: #9B2335;
+    --red-bright: #C0392B;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(245, 237, 224, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(139,26,42,0.2);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 3rem 4rem 5rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.8rem;
+    opacity: 1;
+    animation: fadeUp 0.8s 0.2s both;
+  }
+
+  .hero-tag::before {
+    content: '◆';
+    margin-right: 0.5rem;
+    font-size: 0.6rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    color: var(--ink);
+    opacity: 1;
+    animation: fadeUp 0.9s 0.35s both;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+    display: block;
+  }
+
+  .hero-desc {
+    margin-top: 1.8rem;
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 400px;
+    opacity: 1;
+    animation: fadeUp 0.9s 0.5s both;
+  }
+
+  .hero-quote {
+    margin-top: 2rem;
+    padding-left: 1.2rem;
+    border-left: 3px solid var(--accent);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--mid);
+    line-height: 1.7;
+    opacity: 1;
+    animation: fadeUp 0.9s 0.65s both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.8rem;
+    opacity: 1;
+    animation: fadeUp 0.9s 0.8s both;
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    padding: 0.9rem 2rem;
+    border: 1.5px solid var(--ink);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.25s, color 0.25s, transform 0.2s;
+    display: inline-block;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, var(--cream) 0%, transparent 35%);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    opacity: 1;
+    animation: fadeIn 1.2s 0.4s both;
+  }
+
+  .hero-deco {
+    position: absolute;
+    right: 3rem;
+    bottom: 3rem;
+    z-index: 3;
+    text-align: right;
+    opacity: 1;
+    animation: fadeUp 0.9s 1s both;
+  }
+
+  .hero-deco-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .hero-deco-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--burgundy);
+    padding: 1.1rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-track span {
+    display: inline-block;
+    color: var(--cream);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-style: italic;
+    letter-spacing: 0.05em;
+    padding: 0 2.5rem;
+    opacity: 0.7;
+  }
+
+  .marquee-track .dot {
+    color: #E8B84B;
+    font-style: normal;
+    font-size: 1rem;
+    opacity: 1;
+  }
+
+  /* ABOUT SECTION */
+  .section {
+    padding: 7rem 5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  /* SKILLS GRID */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--warm);
+    border: 1.5px solid var(--warm);
+    margin-top: 3.5rem;
+  }
+
+  .skill-card {
+    background: var(--cream);
+    padding: 2.5rem 2rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+
+  .skill-card:hover::before { width: 100%; }
+  .skill-card:hover { background: #FAF0EC; }
+
+  .skill-icon {
+    font-size: 2rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 1rem;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .skill-tag {
+    font-size: 0.75rem;
+    color: var(--muted);
+    background: rgba(201,151,58,0.1);
+    padding: 0.25rem 0.7rem;
+    border-radius: 0;
+    border: 1px solid rgba(139,26,42,0.3);
+  }
+
+  /* SCROLL OFFSET FOR FIXED NAV */
+  #about, #skills, #work, #ai-projects, #contact {
+    scroll-margin-top: 80px;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-section {
+    background: #12030A;
+    color: var(--cream);
+    padding: 7rem 5rem;
+  }
+
+  .portfolio-section .section-label { color: var(--gold); }
+  .portfolio-section .section-title { color: var(--cream); }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    margin-top: 3.5rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .portfolio-item {
+    background: #1F050D;
+    padding: 2.8rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+
+  .portfolio-item:hover { background: #2A0812; }
+
+  .portfolio-item::after {
+    content: attr(data-num);
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(201,151,58,0.08);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .portfolio-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .portfolio-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+  }
+
+  .portfolio-item p {
+    font-size: 0.88rem;
+    color: rgba(245,239,224,0.5);
+    line-height: 1.7;
+  }
+
+  .portfolio-arrow {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .portfolio-item:hover .portfolio-arrow { opacity: 1; transform: translateX(4px); color: var(--gold); }
+
+  /* CONTACT */
+  .contact-section {
+    padding: 7rem 5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .contact-big {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .contact-big em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-details { margin-top: 2.5rem; }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid rgba(201,151,58,0.15);
+    text-decoration: none;
+    color: var(--mid);
+    transition: color 0.2s;
+  }
+
+  .contact-row:hover { color: var(--accent); }
+
+  .contact-row-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 1px solid rgba(201,151,58,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    color: var(--gold);
+    flex-shrink: 0;
+  }
+
+  .contact-row-text { font-size: 0.9rem; }
+
+  .contact-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-circle {
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    border: 1px solid rgba(139,26,42,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .contact-circle::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,151,58,0.15);
+    animation: spin 20s linear infinite;
+  }
+
+  .contact-circle-inner {
+    text-align: center;
+    z-index: 1;
+  }
+
+  .contact-circle-inner p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.6;
+    max-width: 200px;
+  }
+
+  .contact-circle-inner strong {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 1rem;
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  /* CASE STUDY */
+  .case-study {
+    border: 1px solid rgba(201,151,58,0.25);
+    padding: 3rem;
+    background: rgba(201,151,58,0.04);
+    position: relative;
+  }
+
+  .case-study::before {
+    content: 'CASE STUDY';
+    position: absolute;
+    top: -0.6rem;
+    left: 2rem;
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    padding: 0 0.8rem;
+  }
+
+  .case-study-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .case-study-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 0.3rem;
+  }
+
+  .case-study-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .case-study-results {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .result-stat {
+    text-align: center;
+    padding: 1rem 1.5rem;
+    border: 1px solid rgba(201,151,58,0.2);
+    background: rgba(26,18,8,0.4);
+  }
+
+  .result-num {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .result-label {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,239,224,0.5);
+    margin-top: 0.4rem;
+  }
+
+  .case-study-body {
+    font-size: 0.92rem;
+    color: rgba(245,239,224,0.6);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+    max-width: 780px;
+  }
+
+  .case-study-videos {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.8rem;
+  }
+
+  .cs-video-card {
+    position: relative;
+    background: rgba(0,0,0,0.4);
+    overflow: hidden;
+    border: 1px solid rgba(201,151,58,0.1);
+    cursor: pointer;
+  }
+
+  .cs-video-card video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+  }
+
+  .cs-video-card:hover video { opacity: 1; }
+  .cs-video-card:hover .ai-video-play { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .case-study { padding: 2rem 1.5rem; }
+    .case-study-header { flex-direction: column; }
+    .case-study-videos { grid-template-columns: repeat(2, 1fr); }
+    .case-study-results { gap: 1rem; }
+  }
+
+  .nicesa-cs { border-color: rgba(99, 160, 63, 0.3); background: rgba(63,130,99,0.03); }
+  .nicesa-cs::before { content: 'CREATIVE PROJECT'; color: #5a9e48; }
+  .nicesa-cs .result-num { color: #6ab84a; }
+
+  .nicesa-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 2.5rem;
+    align-items: start;
+    margin-top: 1.5rem;
+  }
+
+  .nicesa-flier {
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .nicesa-flier img {
+    width: 100%;
+    display: block;
+    border: 1px solid rgba(201,151,58,0.15);
+    transition: transform 0.4s ease;
+  }
+
+  .nicesa-flier:hover img { transform: scale(1.02); }
+
+  .nicesa-content { display: flex; flex-direction: column; gap: 1.8rem; }
+
+  .nicesa-brief p {
+    font-size: 0.9rem;
+    color: rgba(245,239,224,0.6);
+    line-height: 1.8;
+  }
+
+  .nicesa-script { }
+
+  .script-label {
+    display: block;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+
+  .script-body {
+    border-left: 2px solid rgba(201,151,58,0.3);
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .script-body p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: rgba(245,239,224,0.55);
+    line-height: 1.7;
+  }
+
+  .script-body p strong { color: rgba(245,239,224,0.8); font-style: normal; }
+
+  .script-highlight {
+    font-size: 1rem !important;
+    color: var(--gold) !important;
+    font-weight: 700;
+    font-style: italic;
+    opacity: 1 !important;
+  }
+
+  @media (max-width: 900px) {
+    .nicesa-grid { grid-template-columns: 1fr; }
+  }
+
+  .wedding-cs { border-color: rgba(139,26,42,0.3); background: rgba(139,26,42,0.04); }
+  .wedding-cs::before { content: 'LIVE PERFORMANCE'; color: var(--burgundy-light); }
+  .wedding-cs .result-num { color: var(--burgundy-light); }
+
+  /* AI TABS */
+  .ai-tabs {
+    display: flex;
+    gap: 0;
+    margin-top: 3rem;
+    border-bottom: 2px solid rgba(201,151,58,0.2);
+  }
+
+  .ai-tab {
+    background: transparent;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.25s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .ai-tab::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+  }
+
+  .ai-tab.active { color: var(--ink); }
+  .ai-tab.active::after { width: 100%; }
+  .ai-tab:hover { color: var(--accent); }
+  .ai-tab-icon { font-size: 1.1rem; }
+
+  .ai-tab-panel { display: none; padding-top: 2.5rem; }
+  .ai-tab-panel.active { display: block; }
+
+  /* AI IMAGES GRID */
+  .ai-images-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+  }
+
+  .ai-img-card {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    cursor: zoom-in;
+  }
+
+  .ai-img-card img {
+    width: 100%;
+    display: block;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s;
+    opacity: 0.9;
+  }
+
+  .ai-img-card:hover img { transform: scale(1.06); opacity: 1; }
+
+  .ai-img-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.92) 0%, transparent 100%);
+    padding: 1.5rem 0.9rem 0.9rem;
+    transform: translateY(10px);
+    opacity: 1;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+  }
+
+  .ai-img-card:hover .ai-img-overlay { opacity: 1; transform: translateY(0); }
+
+  /* LIGHTBOX */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,18,8,0.95);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .lightbox.open { display: flex; }
+
+  .lightbox img {
+    max-width: 90vw;
+    max-height: 90vh;
+    object-fit: contain;
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    color: var(--cream);
+    font-size: 2rem;
+    cursor: pointer;
+    background: none;
+    border: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .lightbox-close:hover { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .ai-images-grid { grid-template-columns: repeat(2, 1fr); }
+    .ai-tab { padding: 0.8rem 1.2rem; font-size: 0.72rem; }
+  }
+
+  /* AI PROJECTS SECTION */
+  .ai-projects-section {
+    padding: 7rem 5rem;
+    background: #FAF0EC;
+  }
+
+  .ai-projects-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+
+  .ai-featured {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+    align-items: start;
+  }
+
+  .ai-featured-image {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-featured-image img {
+    width: 100%;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .ai-featured-image:hover img { transform: scale(1.03); }
+
+  .ai-featured-image-label {
+    position: absolute;
+    bottom: 1rem;
+    left: 1rem;
+    background: var(--ink);
+    color: var(--gold);
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+  }
+
+  .ai-featured-desc {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1rem 0 1rem 1.5rem;
+  }
+
+  .ai-featured-desc h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .ai-featured-desc p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .ai-video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .ai-video-card {
+    position: relative;
+    background: var(--ink);
+    overflow: hidden;
+    border: 1px solid rgba(201,151,58,0.15);
+  }
+
+  .ai-video-card video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 9/16;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.3s;
+  }
+
+  .ai-video-card:hover video { opacity: 1; }
+
+  .ai-video-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.95) 0%, transparent 100%);
+    padding: 1.5rem 1rem 1rem;
+    pointer-events: none;
+  }
+
+  .ai-video-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+
+  .ai-video-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    color: var(--cream);
+    font-weight: 700;
+  }
+
+  .ai-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 3rem;
+    height: 3rem;
+    background: rgba(201,151,58,0.85);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--ink);
+    opacity: 1;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .ai-video-card:hover .ai-video-play { opacity: 1; }
+
+  @media (max-width: 900px) {
+    .ai-projects-section { padding: 5rem 2rem; }
+    .ai-featured { grid-template-columns: 1fr; }
+    .ai-featured-desc { padding: 0; }
+    .ai-video-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--burgundy);
+    color: rgba(245,237,224,0.5);
+    padding: 2.5rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+  }
+
+  footer a {
+    color: var(--gold);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+
+  footer a:hover { opacity: 1; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 8rem 2rem 3rem; }
+    .hero-right { height: 60vw; }
+    .hero-right::after { background: linear-gradient(to top, var(--cream) 0%, transparent 40%); }
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.5rem; }
+    .section, .portfolio-section { padding: 5rem 2rem; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .contact-section { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 2rem; }
+    .contact-visual { display: none; }
+    footer { padding: 2rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#"><span>I.</span>Gordons</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#ai-projects">AI Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-tag">AI Visuals. Captivating Stories. Electric Stages. One Creative Force.</span>
+    <h1>Isaac<br><em>Gordons</em></h1>
+    <p class="hero-desc">I'm the creative behind campaigns that reach international audiences, AI visuals that stop the scroll, and live performances that fill rooms with energy. If you need content that works — I'm your person.</p>
+    <blockquote class="hero-quote">
+      "I don't just make content — I craft experiences that connect audiences to stories and brands."
+    </blockquote>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-ghost">Let's Connect</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" src="photo_2026-03-02_10-44-54.jpg" alt="Isaac Otuimom Gordons"/>
+    <div class="hero-deco">
+      <div class="hero-deco-num">∞</div>
+      <div class="hero-deco-label">Stories Told</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>Storytelling</span><span class="dot">◆</span>
+    <span>Animation</span><span class="dot">◆</span>
+    <span>AI Visuals</span><span class="dot">◆</span>
+    <span>African Folktales</span><span class="dot">◆</span>
+    <span>Scriptwriting</span><span class="dot">◆</span>
+    <span>Comedy & MC</span><span class="dot">◆</span>
+    <span>Brand Strategy</span><span class="dot">◆</span>
+    <span>Content Creation</span><span class="dot">◆</span>
+    <span>Storytelling</span><span class="dot">◆</span>
+    <span>Animation</span><span class="dot">◆</span>
+    <span>AI Visuals</span><span class="dot">◆</span>
+    <span>African Folktales</span><span class="dot">◆</span>
+    <span>Scriptwriting</span><span class="dot">◆</span>
+    <span>Comedy & MC</span><span class="dot">◆</span>
+    <span>Brand Strategy</span><span class="dot">◆</span>
+    <span>Content Creation</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="section">
+    <div class="section-label">About</div>
+    <div class="section-title reveal">Where Imagination<br>Meets Strategy</div>
+    <p class="reveal" style="max-width:620px; color:var(--muted); line-height:1.9; font-size:1.02rem;">My work spans AI-generated visuals, brand campaigns with proven international reach, animated storytelling, and live event hosting — all rooted in one belief: great content should do more than look good, it should move people and drive results. With a background in comedy, acting, and MCing, I bring authenticity and energy to every project, whether it's on a screen or a stage.</p>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills">
+  <div class="section" style="padding-top: 0;">
+    <div class="section-label reveal">Skills & Tools</div>
+    <div class="section-title reveal">What I Bring<br>to the Table</div>
+    <div class="skills-grid reveal">
+      <div class="skill-card">
+        <span class="skill-icon">✍️</span>
+        <h3>Storytelling & Writing</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Romance Fiction</span>
+          <span class="skill-tag">Thriller</span>
+          <span class="skill-tag">African Folktales</span>
+          <span class="skill-tag">Scriptwriting</span>
+          <span class="skill-tag">Voiceover Scripts</span>
+          <span class="skill-tag">Emotional Narrative</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <h3>Content Creation & Design</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Canva</span>
+          <span class="skill-tag">Adobe Express</span>
+          <span class="skill-tag">CapCut</span>
+          <span class="skill-tag">Graphic Design</span>
+          <span class="skill-tag">Illustration</span>
+          <span class="skill-tag">Visual Storytelling</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🤖</span>
+        <h3>AI & Digital Tools</h3>
+        <div class="skill-tags">
+          <span class="skill-tag">Google ImageFX</span>
+          <span class="skill-tag">PixVerse</span>
+          <span class="skill-tag">Veo</span>
+          <span class="skill-tag">Social Strategy</span>
+          <span class="skill-tag">AI Animation</span>
+          <span class="skill-tag">Brand Visuals</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="work">
+  <div class="portfolio-section">
+    <div style="max-width:1300px; margin:0 auto;">
+      <div class="section-label reveal">Portfolio</div>
+      <div class="section-title reveal">Selected Works</div>
+      <div class="portfolio-grid reveal">
+        <div class="portfolio-item" data-num="01">
+          <span class="portfolio-tag">Animation</span>
+          <h3>Short-Form Stories</h3>
+          <p>Animated narratives, explainer animations, and comic series that bring characters and brands to life with vibrant, consistent visual identity.</p>
+          <span class="portfolio-arrow">Explore →</span>
+        </div>
+        <div class="portfolio-item" data-num="02">
+          <span class="portfolio-tag">AI Visuals</span>
+          <h3>Brand-Focused AI Imagery</h3>
+          <p>Realistic and imaginative AI-generated visuals using Google ImageFX, PixVerse, and Veo — crafted specifically for brand campaigns and social content.</p>
+          <span class="portfolio-arrow">Explore →</span>
+        </div>
+        <div class="portfolio-item" data-num="03">
+          <span class="portfolio-tag">Social Media</span>
+          <h3>Engagement Campaigns</h3>
+          <p>High-performing content for Instagram, TikTok, and YouTube — combining strategy, visual storytelling, and a deep understanding of digital audiences.</p>
+          <span class="portfolio-arrow">Explore →</span>
+        </div>
+        <div class="portfolio-item" data-num="04">
+          <span class="portfolio-tag">Live Performance</span>
+          <h3>Comedy & MC Hosting</h3>
+          <p>Live hosting and humorous narrative delivery that adds personality, energy, and authenticity to events, brand activations, and digital experiences.</p>
+          <span class="portfolio-arrow">Explore →</span>
+        </div>
+      </div>
+
+      <!-- MIKENAZY CASE STUDY -->
+      <div class="case-study reveal" style="margin-top:3.5rem;">
+        <div class="case-study-header">
+          <div>
+            <span class="portfolio-tag" style="display:inline-block; margin-bottom:0.6rem;">Brand Campaign · Case Study</span>
+            <h2 class="case-study-title">Mikenazy Merchandise</h2>
+            <p class="case-study-sub">International Promo Ad Campaign — Africa &amp; UK</p>
+          </div>
+          <div class="case-study-results">
+            <div class="result-stat">
+              <span class="result-num">4</span>
+              <span class="result-label">New International Clients</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-num">5</span>
+              <span class="result-label">Days After Launch</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-num">🌍</span>
+              <span class="result-label">Sierra Leone · Ghana · Liberia · UK</span>
+            </div>
+          </div>
+        </div>
+        <p class="case-study-body">Produced and launched a targeted promotional video ad campaign for Mikenazy Merchandise, reaching audiences across Sierra Leone, Ghana, Liberia, and the United Kingdom. Within just 5 days of launch, the brand gained 4 new international customers — who have since become wholesale clients buying in bulk quantities.</p>
+        <a href="https://www.facebook.com/share/177dEpBqPL/" target="_blank" class="btn-ghost" style="display:inline-flex; align-items:center; gap:0.5rem; margin-bottom:2rem; font-size:0.78rem; border-color:rgba(201,151,58,0.4); color:var(--gold);">📘 View Mikenazy Facebook Page →</a>
+        <div class="case-study-videos">
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="video_2026-03-10_07-23-18.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Promo Ad</span><div class="ai-video-title">Mikenazy — Ad 01</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="9b6b88985fbe4d2ab9dfbd95b471dcc6.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Promo Ad</span><div class="ai-video-title">Mikenazy — Ad 02</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="2025-10-20-101604070.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Promo Ad</span><div class="ai-video-title">Mikenazy — Ad 03</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="2025-10-20-102202131.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Promo Ad</span><div class="ai-video-title">Mikenazy — Ad 04</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="edf6ec102fa44284b607683e8bc0e3a2.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Promo Ad</span><div class="ai-video-title">Mikenazy — Ad 05</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WEDDING MC SECTION -->
+      <div class="case-study wedding-cs reveal" style="margin-top:3rem;">
+        <div class="case-study-header">
+          <div>
+            <span class="portfolio-tag" style="display:inline-block; margin-bottom:0.6rem;">Live Performance · MC Hosting</span>
+            <h2 class="case-study-title">Wedding MC & Event Hosting</h2>
+            <p class="case-study-sub">Bringing joy, laughter & unforgettable energy to every celebration</p>
+          </div>
+          <div class="case-study-results">
+            <div class="result-stat">
+              <span class="result-num">🎤</span>
+              <span class="result-label">Live MC Hosting</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-num">💍</span>
+              <span class="result-label">Weddings & Events</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-num">😂</span>
+              <span class="result-label">Comedy & Charisma</span>
+            </div>
+          </div>
+        </div>
+        <p class="case-study-body">From the ceremony to the dance floor, Isaac brings warmth, wit, and world-class energy to every wedding and event. With a background in comedy and acting, his MC style blends heartfelt moments with perfectly timed humour — keeping guests engaged, entertained, and on their feet all night long.</p>
+        <div class="case-study-videos" style="grid-template-columns: repeat(3, 1fr);">
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="1b5ed8ba4f844ff6909f5f4dcba43795.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Wedding MC</span><div class="ai-video-title">Wedding Highlights 01</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="video_2026-03-10_08-27-38.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Wedding MC</span><div class="ai-video-title">Wedding Highlights 02</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="1a9b556b429b4c9f9ad4896d2dc448f0.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Wedding MC</span><div class="ai-video-title">Wedding Highlights 03</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="3b1451ff54e546eea7e695980a7d877a.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Wedding MC</span><div class="ai-video-title">Wedding Highlights 04</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="25d2b3435f004a05aef1299ff7c6535c.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Wedding MC</span><div class="ai-video-title">Wedding Highlights 05</div></div>
+          </div>
+          <div class="cs-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+            <video src="VID-20251231-WA0028.mp4" loop muted playsinline preload="metadata"></video>
+            <div class="ai-video-play">▶</div>
+            <div class="ai-video-overlay"><span class="ai-video-tag">Wedding MC</span><div class="ai-video-title">Wedding Highlights 06</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NICE-SA REINFUNSMENT CASE STUDY -->
+      <div class="case-study nicesa-cs reveal" style="margin-top:3rem;">
+        <div class="case-study-header">
+          <div>
+            <span class="portfolio-tag" style="display:inline-block; margin-bottom:0.6rem;">Creative Direction · Scriptwriting · Event Branding</span>
+            <h2 class="case-study-title">ReinFUNSment — NICE-SA FUTO</h2>
+            <p class="case-study-sub">Civil Engineering Students' Games & Sports Week · May 6–11, 2024</p>
+          </div>
+          <div class="case-study-results">
+            <div class="result-stat">
+              <span class="result-num">🏗️</span>
+              <span class="result-label">Theme Creation</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-num">🎬</span>
+              <span class="result-label">Video Script</span>
+            </div>
+            <div class="result-stat">
+              <span class="result-num">⚽</span>
+              <span class="result-label">Event Branding</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TWO COLUMN: FLIER + SCRIPT -->
+        <div class="nicesa-grid">
+          <div class="nicesa-flier">
+            <img src="Reinfunsment.png" alt="ReinFUNSment Flier"/>
+            <span class="ai-featured-image-label">✦ Event Flier Design</span>
+          </div>
+          <div class="nicesa-content">
+            <div class="nicesa-brief">
+              <span class="section-label" style="color:var(--gold-light); margin-bottom:0.8rem; display:flex;">Project Brief</span>
+              <p>Created the theme concept, event branding, and full video ad script for the National Association of Civil Engineers – Students Affiliate (NICE-SA), FUTO Chapter's Games & Sports Week — blending engineering terminology with fun and energy to produce a campaign that resonated deeply with student audiences.</p>
+            </div>
+            <div class="nicesa-script">
+              <span class="script-label">📝 Video Ad Script — 30–40 sec</span>
+              <div class="script-body">
+                <p>"For a structure to stand the test of time, proper reinforcement is essential — helping it withstand load, stress, and pressure.</p>
+                <p>It's mid-semester for Civil Engineering students, and the coursework is beginning to feel like a combination of point loads and uniformly distributed loads acting on your brain and body.</p>
+                <p><strong>But don't break. Don't sag. Don't fail under shear stress.</strong></p>
+                <p>Instead, release the pressure and shed the stress by taking part in the Civil Engineering Students' Games & Sports Week, proudly tagged:</p>
+                <p class="script-highlight">ReinFUNSment.</p>
+                <p>A perfect blend of reinforcement and fun.</p>
+                <p>Join us as we compete, play, connect, and recharge — because even the strongest structures need reinforcement.</p>
+                <p class="script-highlight">ReinFUNSment — Compete. Play. And Have Fun!"</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- AI PROJECTS -->
+<div id="ai-projects">
+  <div class="ai-projects-section">
+    <div class="ai-projects-inner">
+      <div class="section-label reveal">AI Creation Studio</div>
+      <div class="section-title reveal">Real Projects,<br>Real Impact</div>
+
+      <!-- TAB SWITCHER -->
+      <div class="ai-tabs reveal">
+        <button class="ai-tab active" onclick="switchTab('images', this)">
+          <span class="ai-tab-icon">🖼️</span> AI Images
+        </button>
+        <button class="ai-tab" onclick="switchTab('videos', this)">
+          <span class="ai-tab-icon">🎬</span> AI Videos
+        </button>
+      </div>
+
+      <!-- AI IMAGES ROOM -->
+      <div id="tab-images" class="ai-tab-panel active">
+        <div class="ai-images-grid">
+          <div class="ai-img-card">
+            <img src="IMG-20260228-WA0037.jpg" alt="Goodbye 2025"/>
+            <div class="ai-img-overlay">
+              <span class="ai-video-tag">AI Composite</span>
+              <div class="ai-video-title">Goodbye 2025</div>
+            </div>
+          </div>
+          <div class="ai-img-card">
+            <img src="IMG-20260228-WA0012.jpg" alt="Birthday Portrait"/>
+            <div class="ai-img-overlay">
+              <span class="ai-video-tag">AI Portrait</span>
+              <div class="ai-video-title">Birthday Royalty</div>
+            </div>
+          </div>
+          <div class="ai-img-card">
+            <img src="IMG-20260228-WA0019.jpg" alt="City Skyline"/>
+            <div class="ai-img-overlay">
+              <span class="ai-video-tag">AI Visual</span>
+              <div class="ai-video-title">City Skyline Edit</div>
+            </div>
+          </div>
+          <div class="ai-img-card">
+            <img src="IMG-20260228-WA0018.jpg" alt="Character Design"/>
+            <div class="ai-img-overlay">
+              <span class="ai-video-tag">AI Design</span>
+              <div class="ai-video-title">Character Portrait</div>
+            </div>
+          </div>
+          <div class="ai-img-card">
+            <img src="IMG-20260228-WA0025.jpg" alt="Lifestyle Visual"/>
+            <div class="ai-img-overlay">
+              <span class="ai-video-tag">AI Lifestyle</span>
+              <div class="ai-video-title">Lifestyle Visual</div>
+            </div>
+          </div>
+          <div class="ai-img-card">
+            <img src="IMG-20260228-WA0030.jpg" alt="Event Collage"/>
+            <div class="ai-img-overlay">
+              <span class="ai-video-tag">AI Collage</span>
+              <div class="ai-video-title">Event Highlight</div>
+            </div>
+          </div>
+          <div class="ai-img-card">
+            <img src="photo_2026-03-10_07-15-47.jpg" alt="Event Flyer"/>
+            <div class="ai-img-overlay">
+              <span class="ai-video-tag">AI Graphic Design</span>
+              <div class="ai-video-title">Event Flyer Design</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI VIDEOS ROOM -->
+      <div id="tab-videos" class="ai-tab-panel">
+      <div class="ai-video-grid reveal">
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0027.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 01</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0041.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 02</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0045.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 03</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0047.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 04</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0051.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 05</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0039.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 06</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0052.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 07</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0024.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 08</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0031.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 09</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260226-WA0014.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 10</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0044.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 11</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0046.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 12</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0054.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 13</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0011.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 14</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0033.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Video</span>
+            <div class="ai-video-title">Project 15</div>
+          </div>
+        </div>
+        <div class="ai-video-card" onclick="var v=this.querySelector('video'); v.paused?v.play():v.pause()">
+          <video src="VID-20260228-WA0049.mp4" loop muted playsinline preload="metadata"></video>
+          <div class="ai-video-play">▶</div>
+          <div class="ai-video-overlay">
+            <span class="ai-video-tag">AI Animation</span>
+            <div class="ai-video-title">Project 16</div>
+          </div>
+        </div>
+      </div>
+      </div><!-- end tab-videos -->
+
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div class="contact-section">
+    <div>
+      <div class="section-label reveal">Contact</div>
+      <div class="contact-big reveal">Let's Create<br><em>Something</em><br>Unforgettable</div>
+      <div class="contact-details reveal">
+        <a class="contact-row" href="/cdn-cgi/l/email-protection#7d340e1c1c1e1a120f1912130e4e4a3d1a101c1411531e1210">
+          <div class="contact-row-icon">✉</div>
+          <span class="contact-row-text"><span class="__cf_email__" data-cfemail="b2fbc1d3d3d1d5ddc0d6dddcc18185f2d5dfd3dbde9cd1dddf">[email&#160;protected]</span></span>
+        </a>
+        <a class="contact-row" href="tel:+2347035556799">
+          <div class="contact-row-icon">📞</div>
+          <span class="contact-row-text">+234 703 555 6799</span>
+        </a>
+        <a class="contact-row" href="https://www.instagram.com/reel/DP3t-qRjft2/?igsh=MnF4M2dqNmsxdHZ4" target="_blank">
+          <div class="contact-row-icon">📸</div>
+          <span class="contact-row-text">Instagram — @isaac_gordons</span>
+        </a>
+        <a class="contact-row" href="https://www.linkedin.com/in/isaac-gordons" target="_blank">
+          <div class="contact-row-icon">💼</div>
+          <span class="contact-row-text">LinkedIn — Isaac Gordons</span>
+        </a>
+        <a class="contact-row" href="https://www.facebook.com/share/177dEpBqPL/" target="_blank">
+          <div class="contact-row-icon">📘</div>
+          <span class="contact-row-text">Mikenazy Merchandise — Facebook Page</span>
+        </a>
+      </div>
+      <div style="margin-top:2.5rem;" class="reveal">
+        <a href="/cdn-cgi/l/email-protection#014872606062666e73656e6f72323641666c60686d2f626e6c" class="btn-primary">Start a Project</a>
+      </div>
+    </div>
+    <div class="contact-visual">
+      <div class="contact-circle">
+        <div class="contact-circle-inner">
+          <p>"Every story deserves to be told beautifully."</p>
+          <strong>Isaac Gordons</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Isaac Gordons. All rights reserved.</span>
+  <div style="display:flex; gap:2rem;">
+    <a href="https://www.instagram.com/reel/DP3t-qRjft2/?igsh=MnF4M2dqNmsxdHZ4" target="_blank">Instagram</a>
+    <a href="https://www.linkedin.com/in/isaac-gordons" target="_blank">LinkedIn</a>
+    <a href="https://www.facebook.com/share/177dEpBqPL/" target="_blank">Facebook</a>
+    <a href="/cdn-cgi/l/email-protection#e5ac96848486828a97818a8b96d6d2a58288848c89cb868a88">Email</a>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="document.getElementById('lightbox').classList.remove('open')">
+  <button class="lightbox-close" onclick="document.getElementById('lightbox').classList.remove('open')">✕</button>
+  <img id="lightbox-img" src="" alt="" onclick="event.stopPropagation()"/>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Tab switching
+  function switchTab(name, btn) {
+    document.querySelectorAll('.ai-tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.ai-tab').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Lightbox for images
+  document.querySelectorAll('.ai-img-card img').forEach(img => {
+    img.style.cursor = 'zoom-in';
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    });
+  });
+
+  // Scroll reveal — make ALL reveal elements visible immediately as fallback
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+
+  // Also use IntersectionObserver for staggered effect where supported
+  if ('IntersectionObserver' in window) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.remove('visible'));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }
+</script>
+</body>
+</html>
